@@ -3,7 +3,7 @@
 Demo: Complete research workflow with memory persistence
 Shows: Web Search → Analysis → Memory Storage → Retrieval
 
-This demonstrates the full LangGraph multi-agent system working with:
+This demonstrates the full AgentDock multi-agent system working with:
 1. Perplexica AI-enhanced web search
 2. Agent orchestration and routing
 3. Persistent memory storage via Buddy's memory system

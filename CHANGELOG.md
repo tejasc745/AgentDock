@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the LangGraph Multi-Agent System will be documented in this file.
+All notable changes to the AgentDock multi agent sytem will be documented in this file.
 
 ## [0.0.3] - 2025-06-10
 

@@ -1,192 +1,314 @@
-# LangGraph Multi-Agent System
+# 🚀 AgentDock
 
-A production-ready multi-agent orchestration system built with LangGraph and LangChain for complex AI workflows with persistent memory.
+> **AI-Powered Multi-Agent Workflow Platform for Intelligent Research, Planning, Persistent Memory, and Tool Orchestration**
 
-## Features
+<p align="center">
 
-- 🤖 **Multi-Agent Orchestration**: LangGraph-powered agent coordination
-- 🔍 **AI-Enhanced Web Search**: Perplexica integration for intelligent research
-- 🧠 **Persistent Memory**: Qdrant + Neo4j integration via Buddy memory system
-- 💾 **State Management**: Redis-backed distributed state handling
-- 🚀 **Async Architecture**: Full async/await support for high performance
-- 🛡️ **Security**: Input validation, sanitization, and secure configuration
+![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat-square)
+![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-success?style=flat-square)
+![LangChain](https://img.shields.io/badge/LangChain-Framework-green?style=flat-square)
+![Redis](https://img.shields.io/badge/Redis-State-red?style=flat-square)
+![Neo4j](https://img.shields.io/badge/Neo4j-Graph%20DB-blue?style=flat-square)
+![Qdrant](https://img.shields.io/badge/Qdrant-Vector%20DB-purple?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
-## Quick Start
+</p>
 
-### Prerequisites
-- Python 3.12+
-- Redis server running
-- Node.js (for Perplexica)
+---
 
-### Installation
+## 📖 Overview
+
+AgentDock is a production-ready multi-agent AI platform that combines **LangGraph**, **LangChain**, **Redis**, **Neo4j**, **Qdrant**, and **Perplexica** to automate complex reasoning and research workflows.
+
+Instead of relying on a single LLM call, AgentDock coordinates multiple specialized AI agents that collaborate to understand a request, retrieve information, execute tasks, maintain contextual memory, and generate structured responses.
+
+The project follows a modular architecture, making it easy to integrate new agents, tools, and memory providers while keeping the workflow scalable and maintainable.
+
+---
+
+## ✨ Features
+
+- 🤖 Multi-agent orchestration using LangGraph
+- 🔍 AI-powered web research with Perplexica
+- 🧠 Persistent memory with Buddy Memory
+- 💾 Redis-based workflow checkpointing
+- 📚 Vector search using Qdrant
+- 🌐 Graph-based memory using Neo4j
+- ⚡ Fully asynchronous execution
+- 🔧 Modular and extensible architecture
+- 🛡️ Environment-based configuration
+- 📈 Production-ready workflow design
+
+---
+
+## 🏗 Architecture
+
+```text
+                User Request
+                     │
+                     ▼
+             Planning Agent
+                     │
+        ┌────────────┼────────────┐
+        ▼            ▼            ▼
+ Research Agent  Memory Agent  Tool Agent
+        │            │            │
+        └────────────┼────────────┘
+                     ▼
+           Response Synthesizer
+                     │
+                     ▼
+              Final Response
+```
+
+The orchestrator manages communication between agents, allowing each component to focus on a specific responsibility while maintaining a shared workflow state.
+
+---
+
+## 🛠 Technology Stack
+
+| Category | Technology |
+|----------|------------|
+| Language | Python 3.12 |
+| Agent Framework | LangGraph |
+| LLM Framework | LangChain |
+| Memory | Buddy Memory |
+| Vector Database | Qdrant |
+| Graph Database | Neo4j |
+| State Management | Redis |
+| Search | Perplexica + SearXNG |
+| Runtime | asyncio |
+| Version Control | Git |
+---
+
+# 📂 Project Structure
+
+The repository follows a modular layout where each component has a well-defined responsibility.
+
+```text
+AgentDock
+│
+├── src/
+│   ├── agents/
+│   │   ├── execution_agent.py
+│   │   ├── perplexica_search_agent.py
+│   │   └── planning_agent.py
+│   │
+│   ├── orchestrator.py
+│   ├── memory_bridge.py
+│   ├── config.py
+│   └── logging_config.py
+│
+├── examples/
+│
+├── tests/
+│
+├── demo_research.py
+├── start_services.sh
+├── SETUP.md
+├── requirements.txt
+└── README.md
+```
+
+### Directory Overview
+
+| Directory | Description |
+|-----------|-------------|
+| `src/agents` | AI agents responsible for planning, execution and research |
+| `src/orchestrator.py` | Coordinates communication between all agents |
+| `src/memory_bridge.py` | Connects the workflow with Buddy Memory |
+| `src/config.py` | Application configuration and environment settings |
+| `examples/` | Sample implementations and usage examples |
+| `tests/` | Unit and integration tests |
+
+---
+
+# ⚙️ Installation
+
+## Prerequisites
+
+Before installing AgentDock, ensure you have:
+
+- Python **3.12** or later
+- Git
+- Redis Server
+- Node.js (required for Perplexica)
+- Docker *(optional but recommended)*
+
+---
+
+## Clone Repository
+
 ```bash
-git clone https://github.com/expectbugs/agents.git
-cd agents
+git clone https://github.com/tejasc745/AgentDock.git
 
-# Install Python dependencies
+cd AgentDock
+```
+
+---
+
+## Create Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+
+venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv venv
+
+source venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
 pip install -r requirements.txt
-
-# ⚠️ IMPORTANT: Set up external services
-# The system requires several external services to function:
-# See SETUP.md for detailed instructions
-
-# Quick setup summary:
-# 1. Set up Perplexica (AI search) - See SETUP.md
-# 2. Set up SearXNG (search backend) - See SETUP.md  
-# 3. Start Redis, Qdrant, Neo4j - See SETUP.md
 ```
 
-### Basic Usage
-```bash
-# Simple research workflow
-python -m src research "AI safety regulations 2024"
+---
 
-# Full demo with memory integration  
+# 🔑 Configuration
+
+Create a `.env` file in the project root and configure the required environment variables.
+
+Example:
+
+```env
+OPENAI_API_KEY=
+
+ANTHROPIC_API_KEY=
+
+GROQ_API_KEY=
+
+REDIS_URL=
+
+QDRANT_URL=
+
+QDRANT_API_KEY=
+
+NEO4J_URI=
+
+NEO4J_USERNAME=
+
+NEO4J_PASSWORD=
+```
+
+For detailed configuration instructions, refer to the **SETUP.md** file included in the repository.
+
+---
+
+# 🚀 Running the Project
+
+Start all required services:
+
+```bash
+./start_services.sh
+```
+
+Run the demo workflow:
+
+```bash
 python demo_research.py
 ```
 
-### Programmatic Usage
-```python
-import asyncio
-from src.orchestrator import MultiAgentOrchestrator
-from src.agents.perplexica_search_agent import PerplexicaSearchAgent
-from src.agents.planning_agent import PlanningAgent
+To integrate AgentDock into your own application, import the orchestrator and initialize the required agents as shown in the examples directory.
+---
+---
 
-async def main():
-    orchestrator = MultiAgentOrchestrator(use_memory=True)
-    await orchestrator.initialize()
-    
-    orchestrator.add_agent("web_search", PerplexicaSearchAgent())
-    orchestrator.add_agent("planner", PlanningAgent())
-    orchestrator.build_graph()
-    
-    result = await orchestrator.process_request(
-        "search for quantum computing breakthroughs",
-        thread_id="research-session"
-    )
-    
-    print(result["messages"][-1].content)
-    await orchestrator.cleanup()
+# 🚀 Running AgentDock
 
-asyncio.run(main())
-```
+Start all required services:
 
-## Architecture
-
-### Core Components
-- **Orchestrator**: Central coordinator using LangGraph StateGraph
-- **Planning Agent**: Task decomposition and strategy planning
-- **Perplexica Search Agent**: AI-enhanced web search and research
-- **Execution Agent**: Concrete task execution and operations
-- **Memory Bridge**: Integration with persistent memory systems
-
-### Technology Stack
-- **Framework**: LangGraph + LangChain 0.3.25
-- **Memory**: mem0ai with Qdrant (vector) + Neo4j (graph)
-- **State Store**: Redis with async connection pooling
-- **Search**: Perplexica AI-powered search interface
-- **Language**: Python 3.12 with full async/await
-
-## Configuration
-
-### Environment Variables
 ```bash
-# Redis Configuration
-export REDIS_URL="redis://localhost:6379"
-export REDIS_PASSWORD="your_password"  # optional
-
-# LLM Configuration (for planning agent)
-export MODEL_PATH="/path/to/your/model.gguf"
-export GPU_LAYERS=-1
-
-# Security Settings
-export MAX_INPUT_LENGTH=10000
-export LOG_LEVEL=INFO
+./start_services.sh
 ```
 
-### Required Services
-1. **Redis**: For distributed state management
-2. **Perplexica**: AI search interface (http://localhost:3000)
-3. **Qdrant**: Vector database (http://localhost:6333)
-4. **Neo4j**: Graph database (bolt://localhost:7687)
+Run the research demo:
 
-## Project Structure
-```
-agents/
-├── src/                     # Core system
-│   ├── orchestrator.py     # Multi-agent coordinator
-│   ├── agents/             # Agent implementations
-│   ├── memory_bridge.py    # Memory system integration
-│   └── config.py           # Configuration management
-├── demo_research.py        # Complete workflow demo
-├── Perplexica/            # AI search interface
-└── docs/                  # Documentation
-```
-
-## Testing
 ```bash
-# Test CLI interface
-python -m src research "test query"
-
-# Test full demo with memory
 python demo_research.py
-
-# Test memory bridge independently  
-python src/memory_bridge.py
 ```
 
-## Development
+For additional setup instructions and service configuration, refer to **SETUP.md**.
 
-### Adding New Agents
-```python
-from src.orchestrator import BaseAgent
+---
 
-class MyAgent(BaseAgent):
-    def __init__(self):
-        super().__init__("my_agent")
-    
-    async def process(self, state):
-        # Your agent logic here
-        return {
-            "messages": [AIMessage(content="Task completed")],
-            "current_agent": "orchestrator"
-        }
+# 🔄 Workflow
 
-# Register with orchestrator
-orchestrator.add_agent("my_agent", MyAgent())
+```text
+               User Query
+                    │
+                    ▼
+            Planning Agent
+                    │
+     ┌──────────────┼──────────────┐
+     ▼              ▼              ▼
+ Research      Memory Lookup    Tool Calls
+     │              │              │
+     └──────────────┼──────────────┘
+                    ▼
+          Response Generation
+                    │
+                    ▼
+              Final Response
 ```
 
-### Error Handling
-The system follows strict error handling principles:
-- No silent failures - all errors are logged loudly
-- Comprehensive error context and troubleshooting information
-- Proper resource cleanup in all scenarios
+Each request is decomposed into smaller tasks, executed by specialized agents, enriched with external knowledge and memory, and finally synthesized into a coherent response.
 
-## Dependencies
+---
 
-### Core Requirements
-- `langgraph` - Multi-agent orchestration
-- `langchain>=0.3.25` - LLM framework
-- `redis` - State management
-- `aiohttp` - HTTP client for API calls
+# 📸 Screenshots
 
-### Memory System
-- `mem0ai[graph]>=0.1.106` - Memory management with graph support
-- `qdrant-client>=1.7.0` - Vector database client
-- `neo4j>=5.0.0` - Graph database driver
+> Add screenshots after running the project.
 
-### Optional
-- `llama-cpp-python` - Local LLM inference
-- `sentence-transformers` - Text embeddings
+### Dashboard / Terminal
 
-## License
+```text
+assets/dashboard.png
+```
 
-MIT License - See LICENSE file for details.
+### Agent Workflow
 
-## Status
+```text
+assets/workflow.png
+```
 
-**Version**: 0.0.1  
-**Status**: Production Ready  
-**Test Coverage**: All core functionality tested and working  
+### Demo
 
-The system provides a solid foundation for building complex multi-agent AI workflows with persistent memory and intelligent web search capabilities.
+```text
+assets/demo.gif
+```
+
+---
+
+# 🔮 Future Improvements
+
+- Support additional LLM providers
+- Multi-user session management
+- Enhanced memory optimization
+- More built-in AI agents
+- Improved observability and monitoring
+
+---
+
+# 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+# 👨‍💻 Author
+
+**Tejas Chaudhary**
+
+GitHub: https://github.com/tejasc745
+
+If you found this project useful, consider giving it a ⭐ on GitHub.

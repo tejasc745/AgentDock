@@ -1,6 +1,6 @@
 # Setup Guide for External Dependencies
 
-This guide explains how to set up the external services required for the LangGraph Multi-Agent System to function properly.
+This guide explains how to set up the external services required for the AgentDock multi agent intelligence sytem to function properly.
 
 ## Required External Services
 
@@ -217,4 +217,4 @@ Consider creating a `docker-compose.yml` to orchestrate all services together.
 
 ---
 
-This setup ensures the LangGraph Multi-Agent System has all required dependencies and can function as designed.
+This setup ensures the AgentDock sytem has all required dependencies and can function as designed.
